@@ -1,0 +1,8 @@
+
+.plus-shadow {
+  box-shadow: 0 0 5px 0.5px rgba(0, 0, 0, 0.09);
+}
+
+.user-bg{
+    background: linear-gradient(297deg,rgba(127, 83, 135, 1) 0%, rgba(169, 60, 174, 1) 100%);
+}

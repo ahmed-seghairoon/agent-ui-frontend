@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="logosandtypes_com" data-name="logosandtypes com" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 150 150">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#linear-gradient-2);
+      }
+
+      .cls-1, .cls-2, .cls-3 {
+        fill-rule: evenodd;
+      }
+
+      .cls-2 {
+        fill: url(#linear-gradient);
+      }
+
+      .cls-4 {
+        fill: none;
+      }
+
+      .cls-3 {
+        fill: url(#linear-gradient-3);
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="-342.53" y1="668.01" x2="-342.83" y2="667.47" gradientTransform="translate(54910 135636.88) scale(160 -203)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4646a8"/>
+      <stop offset="1" stop-color="#9238b8"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="-343.29" y1="667.68" x2="-343.59" y2="667.15" gradientTransform="translate(88950.55 117879.37) rotate(-15) scale(161.21 -204.96)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-3" x1="89.69" y1="17.6" x2="69.98" y2="145.58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7a7ae0"/>
+      <stop offset="1" stop-color="#d065ea"/>
+    </linearGradient>
+  </defs>
+  <path id="Layer_3" data-name="Layer 3" class="cls-4" d="M0,0H150V150H0V0Z"/>
+  <path id="Rectangle" class="cls-2" d="M46.68,18.34h44.05c27.03,0,48.95,21.91,48.95,48.95v26.31c0,27.03-21.91,48.95-48.95,48.95H46.68c-2.7,0-4.89-2.19-4.89-4.89V23.23c0-2.7,2.19-4.89,4.89-4.89Z"/>
+  <path id="Rectangle-2" data-name="Rectangle" class="cls-1" d="M13.5,21.66L55.89,10.99c26.35-6.63,53.2,8.85,60.65,34.98l7.47,26.2c7.16,25.1-7.39,51.26-32.49,58.41-.47,.13-.94,.26-1.42,.38l-42.68,10.75c-2.56,.65-5.18-.86-5.9-3.4L9.99,27.75c-.74-2.6,.77-5.31,3.37-6.05,.05-.01,.1-.03,.15-.04Z"/>
+  <path class="cls-3" d="M91.51,130.58c-.47,.13-.94,.26-1.42,.39l-42.68,10.74c-1.9,.48-3.84-.23-5-1.66-.4-.7-.63-1.52-.63-2.39V23.23c0-2.7,2.19-4.89,4.89-4.89h44.05c2.24,0,4.44,.15,6.6,.44,8.99,6.4,15.95,15.78,19.2,27.19l7.47,26.19c7.16,25.1-7.39,51.26-32.5,58.41Z"/>
+</svg>
