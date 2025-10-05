@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { SidebarComponent } from "../../elements/sidebar/sidebar.component";
 import { CommonModule } from '@angular/common';
 import { LoaderComponent } from "../../../../loader/loader.component";
+import { WebhookServiceService } from '../../../../webhook-service.service';
 
 @Component({
   selector: 'app-chat-page',
@@ -11,9 +12,12 @@ import { LoaderComponent } from "../../../../loader/loader.component";
 })
 export class ChatPageComponent {
 
-  stage: 'upload' | 'validate' | 'thinking' = 'validate';
+  stage: 'upload' | 'processing' | 'thinking' = 'upload';
 
   csvData: any[] = [];
+  validationErrors: string[] = [];
+
+  apiService = inject(WebhookServiceService);
 
 
   onFileSelected(event: any): void {
@@ -31,9 +35,8 @@ export class ChatPageComponent {
 
 
   parseCsv(csvContent: string) {
-    // manual parsing (for basic CSVs):
-    const lines = csvContent.split('\n');
-    const headers = lines[0].split(',');
+    const lines = csvContent.split('\n').filter(line => line.trim() !== '');
+    const headers = lines[0].split(',').map(h => h.trim());
     const data = [];
 
     for (let i = 1; i < lines.length; i++) {
@@ -41,13 +44,37 @@ export class ChatPageComponent {
       if (currentLine.length === headers.length) {
         const row: any = {};
         for (let j = 0; j < headers.length; j++) {
-          row[headers[j].trim()] = currentLine[j].trim();
+          row[headers[j]] = currentLine[j]?.trim() || '';
         }
         data.push(row);
       }
     }
     this.csvData = data;
-    console.log(this.csvData);
+    this.stage = 'thinking';
+    this.sendCsvRows();
   }
+
+
+  async sendCsvRows() {
+    for (let i = 0; i < this.csvData.length; i++) {
+      const row = this.csvData[i];
+
+      // Simulate sending a row (replace with real HTTP call)
+      this.apiService.sendRow(row).subscribe();
+
+      console.log(`Row ${i + 1} sent:`, row);
+
+      // Wait 200ms before sending the next one
+      await this.delay(300);
+    }
+
+    this.stage = 'processing';
+
+  }
+
+  delay(ms: number) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
 
 }

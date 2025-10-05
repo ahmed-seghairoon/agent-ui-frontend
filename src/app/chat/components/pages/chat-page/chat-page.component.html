@@ -17,9 +17,17 @@
       </div>
 
 
-      <div *ngIf="stage === 'validate'" class="bg-white min-w-[26rem] rounded-lg mt-16 p-4 border-gray-500 card">
+      <div *ngIf="stage === 'thinking'" class="bg-white min-w-[26rem] rounded-lg mt-16 p-4 border-gray-500 card">
         <div class="border-2 border-[#CBD0DC] border-dashed py-2.5 px-4 rounded-lg text-sm flex items-center justify-between gap-10">
-          <p>validating your data</p>
+          <p>thinking</p>
+          <app-loader></app-loader>
+        </div>
+      </div>
+
+
+      <div *ngIf="stage === 'processing'" class="bg-white min-w-[26rem] rounded-lg mt-16 p-4 border-gray-500 card">
+        <div class="border-2 border-[#CBD0DC] border-dashed py-2.5 px-4 rounded-lg text-sm flex items-center justify-between gap-10">
+          <p>processing</p>
           <app-loader></app-loader>
         </div>
       </div>
