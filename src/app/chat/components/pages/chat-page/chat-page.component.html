@@ -1,18 +1,26 @@
-<div class="w-full gap-2.5 flex bacground-gradient">
-  <app-sidebar></app-sidebar>
+<div class="w-full gap-2.5 flex bacground-gradient h-[100vh]">
   <div class="w-full">
     <div class="flex justify-center items-center w-full h-full flex-col">
 
       <div class="text-center mt-20">
-        <h1 class="text-4xl font-medium text-gradient-1 p-1">Hours of Footage Summarized</h1>
-        <h1 class="text-4xl font-medium text-gradient-2 p-1">AI That Watches, Thinks, and Reports</h1>
+        <h1 class="text-4xl font-medium text-gradient-1 p-1">Hours of Projects Reviews</h1>
+        <h1 class="text-4xl font-medium text-gradient-2 p-1">Done in minutes</h1>
         <!-- <h2 class="text-xl mt-2">upload a video to get started</h2> -->
       </div>
 
-      <div class="bg-white min-w-[26rem] rounded-lg mt-16 p-4 border-gray-500 card">
+      <div *ngIf="stage === 'upload'" class="bg-white min-w-[26rem] rounded-lg mt-16 p-4 border-gray-500 card">
         <div class="border-2 border-[#CBD0DC] border-dashed py-2.5 px-4 rounded-lg text-sm flex items-center justify-between gap-10">
+          <input type="file" #fileInput style="display: none;" (change)="onFileSelected($event)" accept=".csv">
           <p>Upload a video to get started</p>
-          <button class="border border-gray-300 px-3.5 py-1 rounded-lg h-fit w-fit">Browse Files</button>
+          <button class="border border-gray-300 px-3.5 py-1 rounded-lg h-fit w-fit cursor-pointer" (click)="fileInput.click()">Browse Files</button>
+        </div>
+      </div>
+
+
+      <div *ngIf="stage === 'validate'" class="bg-white min-w-[26rem] rounded-lg mt-16 p-4 border-gray-500 card">
+        <div class="border-2 border-[#CBD0DC] border-dashed py-2.5 px-4 rounded-lg text-sm flex items-center justify-between gap-10">
+          <p>validating your data</p>
+          <app-loader></app-loader>
         </div>
       </div>
 
